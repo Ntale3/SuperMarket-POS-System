@@ -41,8 +41,8 @@ All in one seamless web application.
 
 
 # Clone the repository
-    git clone https://github.com/your-username/supermarket-pos.git
-    cd supermarket-pos
+    git clone https://github.com/Desh524/SuperMarket-POS-System.git
+    cd SuperMarket-POS-System
 
 # Install dependencies
     composer install
