@@ -9,7 +9,7 @@ use App\Models\Order;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use App\Models\Order_detail;
-use App\Models\Transaction;
+use App\Models\transaction;
 use App\Models\Cart;
 use App\Models\customer;
 use App\Models\User;
@@ -110,7 +110,7 @@ class OrderController extends Controller
 
 
 
-                                            // proft Table 
+                                            // proft Table
                                             $profit = new profitdetails;
                                             $profit->order_id = $order_id;
                                             $profit->product_id = $request->product_id[$product_id];
@@ -128,7 +128,7 @@ class OrderController extends Controller
                                         } else {
 
                                             // proft Table
-                                            
+
 
 
                                             $profit = new profitdetails;
@@ -235,7 +235,7 @@ class OrderController extends Controller
                                             $qty = $abc;
 
 
-                                             // proft Table 
+                                             // proft Table
                                              $profit = new profitdetails;
                                              $profit->order_id = $order_id;
                                              $profit->product_id = $request->product_id[$product_id];
@@ -375,7 +375,7 @@ class OrderController extends Controller
                                             $abc = $qty - $grnproduct->stock_quantity;
                                             $qty = $abc;
 
-                                             // proft Table 
+                                             // proft Table
                                              $profit = new profitdetails;
                                              $profit->order_id = $order_id;
                                              $profit->product_id = $request->product_id[$product_id];
@@ -403,7 +403,7 @@ class OrderController extends Controller
                                             $profit->user_id = auth()->user()->id;
                                             $profit->save();
 
-                                            
+
                                             $grnproduct->stock_quantity = $grnproduct->stock_quantity - $qty;
                                             $grnproduct->save();
                                             break;
