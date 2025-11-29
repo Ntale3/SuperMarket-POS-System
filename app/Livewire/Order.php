@@ -4,7 +4,7 @@ namespace App\Livewire;
 
 use Livewire\Component;
 use App\Models\Product;
-use App\Models\Cart;
+use App\Models\cart;
 use LengthException;
 use App\Models\customer;
 use App\Models\Hold_order;
@@ -212,7 +212,7 @@ class Order extends Component
         // $this->mount();
         $countProduct = Product::where('barcode', $this->product_code)->first();  // this change id
         $qtyadd = $this->qty;
-       
+
         if (!$qtyadd) {
             //scale product filter
             if (strlen($this->product_code) == 12) {
@@ -368,7 +368,7 @@ class Order extends Component
         // $this->mount();
         $countProduct = Product::where('barcode', $this->product_code)->first();  // this change id
         $qtyadd = $this->qty;
-        
+
         if (!$qtyadd) {
             //scale product filter
             if (strlen($this->product_code) == 12) {
@@ -535,7 +535,7 @@ class Order extends Component
     }
     public function IncrementQty($cartId)
     {
-        
+
         $carts = Cart::find($cartId);
         $nowprice = $carts->product_price / $carts->product_qty;
         $carts->increment('product_qty', 1);
@@ -601,15 +601,15 @@ class Order extends Component
 
             // $this->pay_money = (Float) $this->cashtxt + (Float) $this->banktxt + (Float) $this->credittxt ;
             // return session()->flash('error', 'wada na bn');
-            
+
         if ($this->pay_money > 0) {
-            
+
 
             // $totalAmount = $CashAmount + $BankAmount + $CreditAmount;
 
             $totalAmount = $this->pay_money - $this->productIncart->sum('product_price');
             $this->balance = $totalAmount;
-            
+
         }
     // }
 
