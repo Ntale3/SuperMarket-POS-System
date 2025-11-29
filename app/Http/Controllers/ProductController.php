@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
-use App\Models\Category;
+use App\Models\category;
 use App\Models\Supplier;
 use App\Models\Companies;
 use App\Models\Order;
@@ -30,7 +30,7 @@ class ProductController extends Controller
         })->paginate(5); // Keeps pagination and limits to 5 per page
 
         // Fetch categories and suppliers
-        $categories = Category::all();
+        $categories = category::all();
         $suppliers = Supplier::all();
 
         // Check user permissions before showing products
@@ -40,7 +40,7 @@ class ProductController extends Controller
                 'categories' => $categories,
                 'suppliers' => $suppliers,
                 'search' => $search, // Pass search query back to the view
-                
+
             ]);
         } else {
             return response()->json(['You do not have permission to access this page.']);
